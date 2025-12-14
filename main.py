@@ -13,6 +13,11 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    score = 0
+    try:
+        font = pygame.font.Font(None, 36) 
+    except pygame.error:
+        font = pygame.font.SysFont(None, 36)
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
@@ -31,6 +36,8 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        score_text = font.render(f"Score: {score}", True, (255, 255, 255))
+        screen.blit(score_text, (10, 10))
         for thing in drawable:
             thing.draw(screen)
         for thing in updatable:
@@ -40,6 +47,8 @@ def main():
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
                     shot.kill()
+                    score_value = asteroid.get_score_value()
+                    score += score_value
                     asteroid.split()
         for thing in asteroids:
             if thing.collides_with(player):

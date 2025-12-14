@@ -30,3 +30,13 @@ class Asteroid(CircleShape):
         new_2 = Asteroid(self.position.x, self.position.y, self.radius-ASTEROID_MIN_RADIUS)
         new_1.velocity = self.velocity.rotate(new_angle) * 1.2
         new_2.velocity = self.velocity.rotate(-new_angle) * 1.2
+
+
+    def get_score_value(self):
+        if (self.radius//ASTEROID_MIN_RADIUS) == 3: # Largest asteroid
+            return 10
+        elif (self.radius//ASTEROID_MIN_RADIUS) == 2: # Medium asteroid
+            return 20
+        elif (self.radius//ASTEROID_MIN_RADIUS) == 1: # Smallest asteroid
+            return 30
+        return 0
